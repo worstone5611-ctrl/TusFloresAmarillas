@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores Amarillas</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      color: white;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    /* Texto superior */
+    h1 {
+      margin-top: 20px;
+      font-size: 28px;
+      text-align: center;
+      animation: glow 2s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px white; }
+      to { text-shadow: 0 0 20px #ffcc00, 0 0 30px #ffcc00; }
+    }
+
+    /* Fondo de estrellas */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      background-image: radial-gradient(2px 2px at 20px 30px, white, transparent),
+                        radial-gradient(1px 1px at 40px 70px, white, transparent),
+                        radial-gradient(2px 2px at 130px 150px, white, transparent),
+                        radial-gradient(1px 1px at 200px 220px, white, transparent),
+                        radial-gradient(2px 2px at 300px 100px, white, transparent),
+                        radial-gradient(1px 1px at 500px 400px, white, transparent),
+                        radial-gradient(2px 2px at 700px 200px, white, transparent),
+                        radial-gradient(1px 1px at 900px 350px, white, transparent);
+      background-repeat: repeat;
+      background-size: 1000px 1000px;
+      z-index: 0;
+    }
+
+    /* Estrellas fugaces */
+    .meteor {
+      position: absolute;
+      width: 2px;
+      height: 80px;
+      background: linear-gradient(white, transparent);
+      top: -100px;
+      animation: fall 3s linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    .meteor:nth-child(2) { left: 20%; animation-delay: 0s; }
+    .meteor:nth-child(3) { left: 50%; animation-delay: 1s; }
+    .meteor:nth-child(4) { left: 80%; animation-delay: 2s; }
+    .meteor:nth-child(5) { left: 35%; animation-delay: 3s; }
+    .meteor:nth-child(6) { left: 65%; animation-delay: 4s; }
+
+    @keyframes fall {
+      0% { transform: translate(0, 0) rotate(45deg); opacity: 1; }
+      100% { transform: translate(-500px, 800px) rotate(45deg); opacity: 0; }
+    }
+
+    /* Imagen con efecto de pixel reconstruct */
+    .image-container {
+      margin-top: 40px;
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .image-container img {
+      width: 400px;
+      height: auto;
+      image-rendering: pixelated;
+      animation: pixelFade 3s steps(20) forwards;
+    }
+
+    @keyframes pixelFade {
+      0% {
+        filter: blur(20px) brightness(0);
+        opacity: 0;
+      }
+      50% {
+        filter: blur(10px) brightness(1.2);
+        opacity: 0.5;
+      }
+      100% {
+        filter: blur(0) brightness(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fondo estrellado -->
+  <div class="stars"></div>
+
+  <!-- Texto -->
+  <h1>no te dejare ser espectadora, gracias por ser mi amiga, te quiero mucho</h1>
+
+  <!-- Meteoros -->
+  <div class="meteor"></div>
+  <div class="meteor"></div>
+  <div class="meteor"></div>
+  <div class="meteor"></div>
+  <div class="meteor"></div>
+
+  <!-- Imagen -->
+  <div class="image-container">
+    <img src="img/rosa.png" alt="Ramo especial">
+  </div>
+</body>
+</html>
